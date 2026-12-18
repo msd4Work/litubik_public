@@ -17,6 +17,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 # python:3.12-slim ships none of Chrome's shared libraries. Without this the
 # institutional (EZProxy/CAS) and bot-protected OA tiers fail at launch on every
 # retrieval. Costs ~400 MB in the image.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN python -m playwright install --with-deps chromium
 COPY backend/ ./
 # the optional local extension never ships in an image: .dockerignore keeps it
